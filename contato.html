@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Entre em contato com Gustavo Raphael — estudante de ADS e entusiasta de dados." />
+  <title>Gustavo Raphael | Contato</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos específicos da página de Contato -->
+  <style>
+    /* ----------------------------------------------------------
+       GRADE PRINCIPAL — info à esquerda, formulário à direita
+       ---------------------------------------------------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ----------------------------------------------------------
+       COLUNA ESQUERDA — Informações de contato
+       ---------------------------------------------------------- */
+    .contact-info > p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Item de contato individual (ícone + texto) */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .contact-item:hover .contact-icon {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a.contact-value:hover { color: var(--accent); }
+
+    /* ----------------------------------------------------------
+       COLUNA DIREITA — Formulário de contato
+       ---------------------------------------------------------- */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* Campos de input e textarea */
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      font-family: 'Inter Tight', sans-serif;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Destaque ao focar no campo */
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    /* Mensagem de erro por campo */
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--error);
+      font-family: 'Fira Code', monospace;
+      display: none;
+    }
+
+    /* Exibir mensagem de erro quando a classe .show for adicionada via JS */
+    .field-error.show { display: block; }
+
+    /* Feedback geral do formulário (sucesso / erro) */
+    .form-feedback {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-feedback.success {
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: block;
+    }
+
+    .form-feedback.error {
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid var(--error);
+      color: var(--error);
+      display: block;
+    }
+
+    /* ----------------------------------------------------------
+       RESPONSIVIDADE
+       ---------------------------------------------------------- */
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">GR<span style="color:var(--accent2)">.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html"             >Sobre mim</a></li>
+        <li><a href="formacao.html"          >Formação</a></li>
+        <li><a href="portfolio.html"         >Portfólio</a></li>
+        <li><a href="contato.html" class="active">Contato</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="btn-icon" id="theme-toggle" aria-label="Ativar tema escuro">🌙</button>
+        <button class="btn-icon" id="hamburger"    aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <a href="index.html"             >Sobre mim</a>
+      <a href="formacao.html"          >Formação</a>
+      <a href="portfolio.html"         >Portfólio</a>
+      <a href="contato.html" class="active">Contato</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL — Contato
+       ============================================================ -->
+  <main class="page-wrapper">
+
+    <span class="section-label fade-in">04. contato</span>
+    <h1 class="section-title fade-in">Fale Comigo</h1>
+    <div class="divider fade-in"></div>
+
+    <div class="contact-grid">
+
+      <!-- COLUNA ESQUERDA: informações e redes sociais -->
+      <div class="contact-info fade-in">
+        <p>
+          Estou sempre aberto a trocar ideias sobre dados, tecnologia e projetos.
+          Se quiser colaborar, tirar dúvidas ou apenas bater um papo, é só
+          mandar uma mensagem!
+        </p>
+
+        <div class="contact-items">
+
+          <!-- Localização -->
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div>
+              <p class="contact-label">Localização</p>
+              <span class="contact-value">Olinda, Pernambuco — Brasil</span>
+            </div>
+          </div>
+
+          <!-- LinkedIn — link real -->
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">💼</div>
+            <div>
+              <p class="contact-label">LinkedIn</p>
+              <a
+                href="https://www.linkedin.com/in/gustavo-rlacerda"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-value"
+                aria-label="Perfil do LinkedIn de Gustavo Raphael"
+              >
+                linkedin.com/in/gustavo-rlacerda
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub — link real -->
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <!-- SVG do GitHub -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.165c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.003.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.242 2.874.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-label">GitHub</p>
+              <a
+                href="https://github.com/gustavorl03"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-value"
+                aria-label="Perfil do GitHub de Gustavo Raphael"
+              >
+                github.com/gustavorl03
+              </a>
+            </div>
+          </div>
+
+          <!-- Curso -->
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">🎓</div>
+            <div>
+              <p class="contact-label">Formação</p>
+              <span class="contact-value">ADS — UNINTER (2º Período)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: formulário de contato -->
+      <div class="fade-in">
+        <form
+          class="contact-form"
+          id="contact-form"
+          novalidate
+          aria-label="Formulário de contato"
+        >
+
+          <!-- Campo: Nome -->
+          <div class="form-group">
+            <label for="name">// nome *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Seu nome completo"
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="name-error"
+            />
+            <!-- Mensagem de erro exibida pelo script.js quando o campo está vazio -->
+            <span class="field-error" id="name-error" role="alert">
+              ⚠ Por favor, insira seu nome.
+            </span>
+          </div>
+
+          <!-- Campo: E-mail -->
+          <div class="form-group">
+            <label for="email">// e-mail *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="usuario@dominio.com"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="email-error"
+            />
+            <!-- Erro exibido se o e-mail estiver vazio ou com formato inválido -->
+            <span class="field-error" id="email-error" role="alert">
+              ⚠ Insira um e-mail válido (ex: usuario@dominio.com).
+            </span>
+          </div>
+
+          <!-- Campo: Mensagem -->
+          <div class="form-group">
+            <label for="message">// mensagem *</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Sua mensagem..."
+              aria-required="true"
+              aria-describedby="message-error"
+            ></textarea>
+            <span class="field-error" id="message-error" role="alert">
+              ⚠ Por favor, escreva uma mensagem.
+            </span>
+          </div>
+
+          <!-- Área de feedback geral (sucesso / erro de validação) -->
+          <!-- A classe e o conteúdo são definidos dinamicamente pelo script.js -->
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+          <!-- Botão de envio -->
+          <button
+            type="submit"
+            class="btn-primary"
+            id="submit-btn"
+            style="align-self: flex-start;"
+          >
+            Enviar mensagem →
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>Desenvolvido por <span>Gustavo Raphael Lacerda De Lima</span> · 2026</p>
+    <p style="margin-top: 0.3rem; font-size: 0.75rem;">HTML5 · CSS3 · JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

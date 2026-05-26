@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Formação educacional e habilidades de Gustavo Raphael — ADS, Alura, análise de dados." />
+  <title>Gustavo Raphael | Formação</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos específicos da página de Formação -->
+  <style>
+    /* ----------------------------------------------------------
+       TIMELINE DE FORMAÇÃO
+       ---------------------------------------------------------- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.75rem 1.6rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Barra lateral colorida — identidade visual da timeline */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    /* Badge de status (em andamento / concluído) */
+    .timeline-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 99px;
+      margin-bottom: 0.5rem;
+      font-family: 'Fira Code', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .status-ongoing {
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .status-done {
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .timeline-year {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-inst {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ----------------------------------------------------------
+       HABILIDADES TÉCNICAS — barras de progresso
+       ---------------------------------------------------------- */
+    .skills-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    /* Card de habilidade com barra de progresso */
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      transition: border-color var(--transition);
+    }
+
+    .skill-card:hover { border-color: var(--accent); }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .skill-pct {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* Barra de progresso */
+    .progress-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0;                          /* começa em 0 */
+      transition: width 1.3s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .skill-level {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* ----------------------------------------------------------
+       IDIOMAS
+       ---------------------------------------------------------- */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .lang-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .lang-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .lang-flag { font-size: 2rem; }
+
+    .lang-name {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--text);
+    }
+
+    .lang-level {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">GR<span style="color:var(--accent2)">.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html"              >Sobre mim</a></li>
+        <li><a href="formacao.html"  class="active">Formação</a></li>
+        <li><a href="portfolio.html"          >Portfólio</a></li>
+        <li><a href="contato.html"            >Contato</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="btn-icon" id="theme-toggle" aria-label="Ativar tema escuro">🌙</button>
+        <button class="btn-icon" id="hamburger"    aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <a href="index.html"              >Sobre mim</a>
+      <a href="formacao.html"  class="active">Formação</a>
+      <a href="portfolio.html"          >Portfólio</a>
+      <a href="contato.html"            >Contato</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL — Formação
+       ============================================================ -->
+  <main class="page-wrapper">
+
+    <span class="section-label fade-in">02. formação</span>
+    <h1 class="section-title fade-in">Formação &amp; Educação</h1>
+    <div class="divider fade-in"></div>
+
+    <!-- Timeline de cursos e formação -->
+    <div class="timeline">
+
+      <!-- Formação 1: Graduação em andamento -->
+      <article class="timeline-item fade-in">
+        <span class="timeline-status status-ongoing">⏳ Em andamento</span>
+        <p class="timeline-year">2024 — Presente</p>
+        <h2 class="timeline-title">Análise e Desenvolvimento de Sistemas (ADS)</h2>
+        <p class="timeline-inst">UNINTER — Centro Universitário Internacional</p>
+        <p class="timeline-desc">
+          Cursando o 2º período. A graduação abrange programação, banco de dados,
+          engenharia de software, redes e sistemas de informação. Foco paralelo em
+          análise de dados e inteligência artificial.
+        </p>
+      </article>
+
+      <!-- Formação 2: Alura via Santander -->
+      <article class="timeline-item fade-in">
+        <span class="timeline-status status-ongoing">⏳ Em andamento</span>
+        <p class="timeline-year">2024 — Presente</p>
+        <h2 class="timeline-title">Análise de Dados e Inteligência Artificial</h2>
+        <p class="timeline-inst">Alura · Bolsa Santander Open Academy</p>
+        <p class="timeline-desc">
+          Curso conquistado por meio de bolsa oferecida pelo programa Santander Open Academy.
+          Cobre análise exploratória de dados, visualização, machine learning e aplicações
+          práticas de IA com Python.
+        </p>
+      </article>
+
+      <!-- Formação 3: Ensino médio concluído -->
+      <article class="timeline-item fade-in">
+        <span class="timeline-status status-done">✅ Concluído</span>
+        <p class="timeline-year">2019</p>
+        <h2 class="timeline-title">Ensino Médio</h2>
+        <p class="timeline-inst">Escola Estadual — Pernambuco</p>
+        <p class="timeline-desc">
+          Conclusão do ensino médio com interesse crescente por exatas e tecnologia,
+          que motivou a escolha do curso de ADS.
+        </p>
+      </article>
+    </div>
+
+    <!-- Habilidades técnicas -->
+    <h2 class="skills-title fade-in">Habilidades Técnicas</h2>
+    <div class="divider fade-in"></div>
+
+    <div class="skills-grid">
+
+      <!-- Python -->
+      <div class="skill-card fade-in" data-progress="55">
+        <div class="skill-header">
+          <span class="skill-name">Python</span>
+          <span class="skill-pct">55%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Básico — Em desenvolvimento</p>
+      </div>
+
+      <!-- HTML5 -->
+      <div class="skill-card fade-in" data-progress="80">
+        <div class="skill-header">
+          <span class="skill-name">HTML5</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Intermediário</p>
+      </div>
+
+      <!-- CSS3 -->
+      <div class="skill-card fade-in" data-progress="70">
+        <div class="skill-header">
+          <span class="skill-name">CSS3</span>
+          <span class="skill-pct">70%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Intermediário</p>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="skill-card fade-in" data-progress="55">
+        <div class="skill-header">
+          <span class="skill-name">JavaScript</span>
+          <span class="skill-pct">55%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Básico — Em desenvolvimento</p>
+      </div>
+
+      <!-- Pandas / Análise de Dados -->
+      <div class="skill-card fade-in" data-progress="45">
+        <div class="skill-header">
+          <span class="skill-name">Pandas &amp; Análise de Dados</span>
+          <span class="skill-pct">45%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Básico — Em desenvolvimento</p>
+      </div>
+
+      <!-- Git / GitHub -->
+      <div class="skill-card fade-in" data-progress="60">
+        <div class="skill-header">
+          <span class="skill-name">Git &amp; GitHub</span>
+          <span class="skill-pct">60%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p class="skill-level">Básico / Intermediário</p>
+      </div>
+    </div>
+
+    <!-- Idiomas -->
+    <h2 class="skills-title fade-in">Idiomas</h2>
+    <div class="divider fade-in"></div>
+
+    <div class="lang-grid">
+      <div class="lang-card fade-in">
+        <span class="lang-flag">🇧🇷</span>
+        <div>
+          <p class="lang-name">Português</p>
+          <p class="lang-level">Nativo</p>
+        </div>
+      </div>
+      <div class="lang-card fade-in">
+        <span class="lang-flag">🇺🇸</span>
+        <div>
+          <p class="lang-name">Inglês</p>
+          <p class="lang-level">Básico — Em aprendizado</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>Desenvolvido por <span>Gustavo Raphael Lacerda De Lima</span> · 2026</p>
+    <p style="margin-top: 0.3rem; font-size: 0.75rem;">HTML5 · CSS3 · JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

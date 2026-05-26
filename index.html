@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Gustavo Raphael — Estudante de ADS, futuro Analista ou Engenheiro de Dados." />
+  <title>Gustavo Raphael-Portifólio</title>
+
+  <!-- Google Fonts: Syne (títulos), Fira Code (mono/tech), Inter Tight (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos específicos da página Sobre mim -->
+  <style>
+    /* Grade hero: texto à esquerda, avatar à direita */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 3.5rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    /* Saudação em código */
+    .hero-greeting {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* Cursor piscante — efeito terminal */
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Nome em destaque */
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-name span { color: var(--accent); }
+
+    /* Subtítulo de função/cargo desejado */
+    .hero-role {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Parágrafo de bio */
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+      line-height: 1.85;
+    }
+
+    /* Avatar com anel e iniciais */
+    .hero-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 50px var(--accent-glow);
+    }
+
+    /* Anel tracejado girando ao redor do avatar */
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px dashed var(--border);
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-initials {
+      font-family: 'Syne', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    /* Seção de informações pessoais */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .info-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .info-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .info-value {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Bloco de objetivo profissional */
+    .objetivo-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .objetivo-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .objetivo-block p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .objetivo-block p strong {
+      color: var(--accent);
+    }
+
+    /* Seção de hobbies */
+    .hobbies-section h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+    }
+
+    .hobby-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      text-align: center;
+      transition: border-color var(--transition), transform 0.2s;
+    }
+
+    .hobby-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .hobby-icon { font-size: 2rem; margin-bottom: 0.4rem; }
+
+    .hobby-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Botões de ação */
+    .action-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* Responsividade hero */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-avatar { order: -1; }
+      .avatar-ring { width: 180px; height: 180px; }
+      .avatar-initials { font-size: 3rem; }
+      .hero-bio { margin: 0 auto 2rem; }
+      .action-btns { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR — barra de navegação fixa no topo
+       ============================================================ -->
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+
+      <!-- Logo com iniciais -->
+      <a href="index.html" class="nav-logo">GR<span style="color:var(--accent2)">.</span></a>
+
+      <!-- Links desktop — "Sobre mim" está ativo nesta página -->
+      <ul class="nav-links">
+        <li><a href="index.html"     class="active">Sobre mim</a></li>
+        <li><a href="formacao.html"           >Formação</a></li>
+        <li><a href="portfolio.html"          >Portfólio</a></li>
+        <li><a href="contato.html"            >Contato</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <!-- Botão de alternância de tema -->
+        <button class="btn-icon" id="theme-toggle" aria-label="Ativar tema escuro">🌙</button>
+        <!-- Botão hambúrguer para mobile -->
+        <button class="btn-icon" id="hamburger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- Menu expandido no mobile -->
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <a href="index.html"    class="active">Sobre mim</a>
+      <a href="formacao.html"           >Formação</a>
+      <a href="portfolio.html"          >Portfólio</a>
+      <a href="contato.html"            >Contato</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL — Sobre mim
+       ============================================================ -->
+  <main class="page-wrapper">
+
+    <!-- Identificação da seção para leitores de tela -->
+    <span class="section-label fade-in">01. sobre mim</span>
+
+    <!-- Hero: nome + avatar -->
+    <div class="hero-grid">
+
+      <!-- Bloco de texto do hero -->
+      <div>
+        <p class="hero-greeting fade-in">
+          &gt; olá, mundo! <span class="cursor"></span>
+        </p>
+        <h1 class="hero-name fade-in">
+          Gustavo<br /><span>Raphael</span>
+        </h1>
+        <p class="hero-role fade-in">
+          // Estudante de ADS · Futuro Engenheiro de Dados
+        </p>
+        <p class="hero-bio fade-in">
+          Tenho 23 anos, sou de Olinda, Pernambuco. Apaixonado por dados e tecnologia,
+          estou construindo minha trajetória rumo à área de dados — meu sonho é atuar
+          como <strong style="color: var(--accent);">Analista ou Engenheiro de Dados</strong>,
+          transformando informações em decisões inteligentes.
+        </p>
+        <div class="action-btns fade-in">
+          <a href="portfolio.html" class="btn-primary">Ver portfólio →</a>
+          <a href="contato.html"   class="btn-outline">Fale comigo</a>
+        </div>
+      </div>
+
+      <!-- Avatar com iniciais e anel decorativo -->
+      <div class="hero-avatar fade-in" aria-hidden="true">
+        <div class="avatar-ring">
+          <span class="avatar-initials">GR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informações pessoais em cards -->
+    <h2 class="section-title fade-in">Informações Pessoais</h2>
+    <div class="divider fade-in"></div>
+
+    <div class="info-grid">
+      <div class="info-card fade-in">
+        <span class="info-icon">🎂</span>
+        <div>
+          <p class="info-label">Idade</p>
+          <p class="info-value">23 anos</p>
+        </div>
+      </div>
+      <div class="info-card fade-in">
+        <span class="info-icon">📍</span>
+        <div>
+          <p class="info-label">Localização</p>
+          <p class="info-value">Olinda, Pernambuco</p>
+        </div>
+      </div>
+      <div class="info-card fade-in">
+        <span class="info-icon">🎓</span>
+        <div>
+          <p class="info-label">Curso</p>
+          <p class="info-value">ADS — UNINTER (2º Período)</p>
+        </div>
+      </div>
+      <div class="info-card fade-in">
+        <span class="info-icon">💼</span>
+        <div>
+          <p class="info-label">Foco profissional</p>
+          <p class="info-value">Área de Dados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objetivo profissional -->
+    <div class="objetivo-block fade-in">
+      <h3>🎯 Objetivo Profissional</h3>
+      <p>
+        Meu objetivo é ingressar na área de dados, atuando como
+        <strong>Analista de Dados</strong> ou <strong>Engenheiro de Dados</strong>.
+        Tenho me dedicado ao estudo de análise de dados, inteligência artificial e
+        desenvolvimento web, buscando sempre unir raciocínio analítico com
+        habilidades técnicas para construir soluções que gerem valor real.
+      </p>
+    </div>
+
+    <!-- Hobbies e interesses -->
+    <div class="hobbies-section">
+      <h2 class="section-title fade-in">Hobbies &amp; Interesses</h2>
+      <div class="divider fade-in"></div>
+
+      <div class="hobby-grid">
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">📚</div>
+          <p class="hobby-name">Mangás &amp; HQs</p>
+        </div>
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">🎮</div>
+          <p class="hobby-name">Videogame</p>
+        </div>
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">🧱</div>
+          <p class="hobby-name">Colecionador de Legos</p>
+        </div>
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">☕</div>
+          <p class="hobby-name">Café</p>
+        </div>
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">🍟</div>
+          <p class="hobby-name">Batata Frita</p>
+        </div>
+        <div class="hobby-card fade-in">
+          <div class="hobby-icon">📊</div>
+          <p class="hobby-name">Análise de Dados</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>Desenvolvido por <span>Gustavo Raphael Lacerda De Lima</span> · 2026</p>
+    <p style="margin-top: 0.3rem; font-size: 0.75rem;">HTML5 · CSS3 · JavaScript</p>
+  </footer>
+
+  <!-- Script compartilhado -->
+  <script src="script.js"></script>
+
+</body>
+</html>

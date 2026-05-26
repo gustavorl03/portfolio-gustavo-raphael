@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de projetos de Gustavo Raphael — análise de dados, Python e desenvolvimento web." />
+  <title>Gustavo Raphael | Projetos</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos específicos da página de Portfólio -->
+  <style>
+    /* ----------------------------------------------------------
+       GRID DE PROJETOS
+       ---------------------------------------------------------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    /* Card de projeto */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px var(--accent-glow);
+    }
+
+    /* Cabeçalho visual do card (thumbnail colorida) */
+    .project-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gradientes distintos para cada projeto */
+    .thumb-data  { background: linear-gradient(135deg, #0f0a2e, #1e3a5f, #0d2d4a); }
+    .thumb-movie { background: linear-gradient(135deg, #1a0533, #3b0764, #1e1050); }
+
+    /* Grade decorativa no fundo das thumbnails */
+    .project-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(129,140,248,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(129,140,248,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Badge de status sobreposto à thumbnail */
+    .project-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      font-family: 'Fira Code', monospace;
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+
+    .badge-ongoing {
+      background: rgba(79, 70, 229, 0.85);
+      color: #fff;
+    }
+
+    .badge-done {
+      background: rgba(5, 150, 105, 0.85);
+      color: #fff;
+    }
+
+    /* Corpo do card */
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Tags de tecnologias usadas */
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Botão de link para o repositório */
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap var(--transition);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .project-link:hover { gap: 0.7rem; }
+
+    .project-link svg {
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ----------------------------------------------------------
+       CHAMADA PARA AÇÃO — GitHub
+       ---------------------------------------------------------- */
+    .github-cta {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      transition: border-color var(--transition);
+    }
+
+    .github-cta:hover { border-color: var(--accent); }
+
+    .github-cta h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .github-cta p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Ícone do GitHub */
+    .github-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">GR<span style="color:var(--accent2)">.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html"              >Sobre mim</a></li>
+        <li><a href="formacao.html"           >Formação</a></li>
+        <li><a href="portfolio.html" class="active">Portfólio</a></li>
+        <li><a href="contato.html"            >Contato</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="btn-icon" id="theme-toggle" aria-label="Ativar tema escuro">🌙</button>
+        <button class="btn-icon" id="hamburger"    aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <a href="index.html"              >Sobre mim</a>
+      <a href="formacao.html"           >Formação</a>
+      <a href="portfolio.html" class="active">Portfólio</a>
+      <a href="contato.html"            >Contato</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL — Portfólio
+       ============================================================ -->
+  <main class="page-wrapper">
+
+    <span class="section-label fade-in">03. portfólio</span>
+    <h1 class="section-title fade-in">Projetos</h1>
+    <div class="divider fade-in"></div>
+
+    <p class="fade-in" style="color: var(--text-muted); font-size: 1rem; margin-bottom: 2.5rem; max-width: 600px; line-height: 1.8;">
+      Projetos reais desenvolvidos durante minha jornada de aprendizado em análise de dados.
+      Todos os repositórios estão disponíveis publicamente no GitHub.
+    </p>
+
+    <!-- Grade de projetos -->
+    <div class="projects-grid">
+
+      <!-- Projeto 1 — Análise Olist (em andamento) -->
+      <article class="project-card fade-in">
+        <div class="project-thumb thumb-data">
+          <span style="position: relative; z-index: 1;">📦</span>
+          <span class="project-badge badge-ongoing">⏳ Em andamento</span>
+        </div>
+        <div class="project-body">
+          <h2 class="project-title">Análise E-commerce Olist</h2>
+          <p class="project-desc">
+            Análise exploratória do dataset público da Olist, maior plataforma de
+            e-commerce do Brasil. O projeto investiga padrões de vendas, satisfação
+            de clientes, tempo de entrega e distribuição geográfica dos pedidos,
+            utilizando Python, Pandas e visualizações de dados.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Análise de Dados</span>
+            <span class="tag">E-commerce</span>
+          </div>
+          <!-- Link direto para o repositório no GitHub -->
+          <a
+            href="https://github.com/gustavorl03/olist-ecommerce-analysis"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+            aria-label="Ver repositório Análise E-commerce Olist no GitHub"
+          >
+            <!-- Ícone SVG do GitHub -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.165c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.003.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.242 2.874.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            Ver no GitHub →
+          </a>
+        </div>
+      </article>
+
+      <!-- Projeto 2 — Análise de Filmes (finalizado) -->
+      <article class="project-card fade-in">
+        <div class="project-thumb thumb-movie">
+          <span style="position: relative; z-index: 1;">🎬</span>
+          <span class="project-badge badge-done">✅ Finalizado</span>
+        </div>
+        <div class="project-body">
+          <h2 class="project-title">Análise de Dados — Filmes</h2>
+          <p class="project-desc">
+            Projeto de análise exploratória de um dataset de filmes, investigando
+            correlações entre avaliações, receita, gênero e ano de lançamento.
+            Inclui limpeza de dados, estatísticas descritivas e visualizações
+            gráficas para extrair insights sobre a indústria cinematográfica.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Data Science</span>
+          </div>
+          <!-- Link direto para o repositório no GitHub -->
+          <a
+            href="https://github.com/gustavorl03/analise-dados-filmes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+            aria-label="Ver repositório Análise de Dados de Filmes no GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.165c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.003.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.242 2.874.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            Ver no GitHub →
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- CTA para o perfil completo no GitHub -->
+    <div class="github-cta fade-in">
+      <div class="github-icon" aria-hidden="true">
+        <!-- Ícone SVG do GitHub em tamanho maior -->
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.165c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.123-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.003.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.242 2.874.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </div>
+      <h3>Veja todos os projetos no GitHub</h3>
+      <p>Acompanhe minha evolução e novos projetos no meu perfil público.</p>
+      <a
+        href="https://github.com/gustavorl03"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+        aria-label="Acessar perfil do GitHub de Gustavo Raphael"
+      >
+        Acessar GitHub →
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>Desenvolvido por <span>Gustavo Raphael Lacerda De Lima</span> · 2026</p>
+    <p style="margin-top: 0.3rem; font-size: 0.75rem;">HTML5 · CSS3 · JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
